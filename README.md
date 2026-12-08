@@ -4,10 +4,9 @@
 [![Go](https://img.shields.io/badge/go-1.27-00ADD8.svg?logo=go&logoColor=white)](./go.mod)
 [![Docs](https://img.shields.io/badge/docs-createos.sh-black.svg)](https://createos.sh/docs/Sandbox/Overview)
 
-Secure, fast Linux sandboxes for AI agents. Each sandbox is its own
-[Firecracker](https://github.com/firecracker-microvm/firecracker) microVM with
-its own kernel, so code you didn't write runs isolated from your machine and
-from everyone else's.
+Fast, isolated Linux sandboxes for AI agents. Each sandbox runs in the
+CreateOS Execution Environment with its own kernel, so code you didn't write
+runs isolated from your machine and from everyone else's.
 
 This repository is the server side of [CreateOS Sandbox](https://createos.sh/app/sandbox):
 the control plane, the host service that runs the microVMs, the agent inside
@@ -16,7 +15,7 @@ licensed under Apache-2.0.
 
 ## What you get
 
-- **Hardware isolation.** One microVM per sandbox. On the host, each one runs
+- **Hardware isolation.** Each sandbox has its own kernel. On the host, each one runs
   as its own unprivileged user, in its own cgroup, behind a seccomp filter.
 - **Fast starts.** Sandboxes restore from pre-booted snapshots instead of
   booting a kernel. A warm pool keeps ready sandboxes waiting.
@@ -25,7 +24,7 @@ licensed under Apache-2.0.
   paused sandbox.
 - **Run anything.** Run commands and stream their output, start long-running
   processes and terminals (PTYs), and upload or download files.
-- **Egress control.** Allow only the domains and IPs a sandbox needs. Domain
+- **Network allowlists.** Allow only the domains and IPs a sandbox needs. Domain
   rules are matched on TLS SNI and HTTP Host.
 - **Public URLs and SSH.** Expose any port at
   `https://<id>-<port>.<your-domain>`, or forward ports with `ssh -L`.
@@ -106,9 +105,7 @@ GOOS=linux CGO_ENABLED=0 go build -tags=admin   -o bin/admin   ./cmd/admin
 ```
 
 Running the `machine` binary needs a Linux host with KVM (`/dev/kvm`).
-Running sandboxes on your own hardware or cloud account is offered to
-enterprise customers: see [Run on your own infrastructure](https://createos.sh/docs/Sandbox/Self-Hosting)
-or contact [business@nodeops.xyz](mailto:business@nodeops.xyz).
+For enterprise questions, contact [business@nodeops.xyz](mailto:business@nodeops.xyz).
 
 ## Repository layout
 
@@ -133,7 +130,7 @@ or contact [business@nodeops.xyz](mailto:business@nodeops.xyz).
 - [SDK guide](https://createos.sh/docs/Sandbox/SDK/Overview): [quickstart](https://createos.sh/docs/Sandbox/SDK/Quickstart), [examples](https://createos.sh/docs/Sandbox/SDK/Examples), [reference](https://createos.sh/docs/Sandbox/SDK/Reference/Overview)
 - [CLI](https://createos.sh/docs/Sandbox/CLI/Overview): [command reference](https://createos.sh/docs/Sandbox/CLI/Commands)
 - [REST API](https://createos.sh/docs/Sandbox/REST-API/Overview)
-- [Bring your own storage](https://createos.sh/docs/Sandbox/Bring-Your-Own-Storage) · [Run on your own infrastructure](https://createos.sh/docs/Sandbox/Self-Hosting) · [Claude Managed Agents](https://createos.sh/docs/Sandbox/Claude-Managed-Agents)
+- [Bring your own storage](https://createos.sh/docs/Sandbox/Bring-Your-Own-Storage) · [Claude Managed Agents](https://createos.sh/docs/Sandbox/Claude-Managed-Agents)
 - For AI tools: [llms.txt](https://createos.sh/llms.txt)
 
 **Agent and tool integrations** ([all integrations](https://createos.sh/docs/Sandbox/Integrations/Overview))
