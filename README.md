@@ -9,7 +9,7 @@ Secure, fast Linux sandboxes for AI agents. Each sandbox is its own
 its own kernel, so code you didn't write runs isolated from your machine and
 from everyone else's.
 
-This repository is the server side of [CreateOS Sandbox](https://createos.sh):
+This repository is the server side of [CreateOS Sandbox](https://createos.sh/app/sandbox):
 the control plane, the host service that runs the microVMs, the agent inside
 every sandbox, and the tools that build sandbox images. It's written in Go and
 licensed under Apache-2.0.
