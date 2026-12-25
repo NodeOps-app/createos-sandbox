@@ -21,7 +21,7 @@ info:
     url: https://github.com/computesdk/createos
 
 servers:
-  - url: https://api.sb.example.com
+  - url: https://api.sb.createos.sh
     description: Production control plane (matches createos-cli DefaultSandboxBaseURL and fc-sdk DEFAULT_BASE_URL)
 
 # ────────────────────────────────────────────────────────────────────────
